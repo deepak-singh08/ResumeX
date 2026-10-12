@@ -27,11 +27,6 @@ If you do not have Node.js installed or get any installation errors:
 
 ---
 
-## 🔑 Login Credentials
-- **Admin Email:** `deepakthakur.123123@gmail.com`
-- **Admin Password:** `6006484371`
-- **User Mode:** Anyone can Sign Up or Sign In with any email.
-
 ---
 
 ## 📊 ER Diagrams for College / Teacher Submission
