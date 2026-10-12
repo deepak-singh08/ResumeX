@@ -1,0 +1,260 @@
+<mxfile host="app.diagrams.net" modified="2026-09-30T20:20:00.000Z" agent="ResumeX" version="22.0.0" type="device">
+  <diagram name="ResumeX ER Diagram" id="resumex-er-diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" background="#0f172a" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE BLOCK -->
+        <mxCell id="title" value="ResumeX - Entity Relationship (ER) Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#38bdf8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="600" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Relational Database Architecture for Resume Skill Parsing, Skill Gap Deficit Analysis, Google Courses &amp; LinkedIn Jobs" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#94a3b8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="800" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: USERS -->
+        <mxCell id="users_table" value="&lt;b&gt;USERS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#3b82f6;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="240" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(36) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#38bdf8;" vertex="1" parent="users_table">
+          <mxGeometry y="30" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="+ email : VARCHAR(255) [UNIQUE]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="users_table">
+          <mxGeometry y="54" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="+ password_hash : VARCHAR(255)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="users_table">
+          <mxGeometry y="76" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" value="+ name : VARCHAR(120)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="users_table">
+          <mxGeometry y="98" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" value="+ role : ENUM('admin', 'user')" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="users_table">
+          <mxGeometry y="120" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" value="+ scans_count : INT DEFAULT 0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="users_table">
+          <mxGeometry y="142" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="u7" value="+ created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="users_table">
+          <mxGeometry y="164" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: ANALYSIS_SCANS -->
+        <mxCell id="scans_table" value="&lt;b&gt;ANALYSIS_SCANS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#6366f1;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="400" y="150" width="270" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(36) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#818cf8;" vertex="1" parent="scans_table">
+          <mxGeometry y="30" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;+ user_id&lt;/b&gt; : VARCHAR(36) [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#38bdf8;" vertex="1" parent="scans_table">
+          <mxGeometry y="54" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="+ job_title : VARCHAR(150)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="scans_table">
+          <mxGeometry y="76" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="+ job_description : LONGTEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="scans_table">
+          <mxGeometry y="98" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="+ resume_raw_text : LONGTEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="scans_table">
+          <mxGeometry y="120" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="+ match_score : INT (0-100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="scans_table">
+          <mxGeometry y="142" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="+ rating_label : VARCHAR(80)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="scans_table">
+          <mxGeometry y="164" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="+ created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="scans_table">
+          <mxGeometry y="186" width="270" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: SKILLS -->
+        <mxCell id="skills_table" value="&lt;b&gt;SKILLS (Master Dictionary)&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#10b981;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="780" y="340" width="250" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sk1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(36) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="skills_table">
+          <mxGeometry y="30" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sk2" value="+ name : VARCHAR(80) [UNIQUE]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="skills_table">
+          <mxGeometry y="54" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sk3" value="+ category : VARCHAR(60)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="skills_table">
+          <mxGeometry y="76" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sk4" value="+ regex_pattern : VARCHAR(255)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="skills_table">
+          <mxGeometry y="98" width="250" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: SCAN_MATCHED_SKILLS -->
+        <mxCell id="matched_table" value="&lt;b&gt;SCAN_MATCHED_SKILLS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#10b981;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="400" y="470" width="270" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(36) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="matched_table">
+          <mxGeometry y="30" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="&lt;b&gt;+ scan_id&lt;/b&gt; : VARCHAR(36) [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#818cf8;" vertex="1" parent="matched_table">
+          <mxGeometry y="54" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="&lt;b&gt;+ skill_id&lt;/b&gt; : VARCHAR(36) [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="matched_table">
+          <mxGeometry y="76" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="+ strength_percentage : INT DEFAULT 90" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="matched_table">
+          <mxGeometry y="98" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="+ detected_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="matched_table">
+          <mxGeometry y="120" width="270" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: SCAN_SKILL_GAPS -->
+        <mxCell id="gaps_table" value="&lt;b&gt;SCAN_SKILL_GAPS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#f43f5e;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(36) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#fb7185;" vertex="1" parent="gaps_table">
+          <mxGeometry y="30" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="&lt;b&gt;+ scan_id&lt;/b&gt; : VARCHAR(36) [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#818cf8;" vertex="1" parent="gaps_table">
+          <mxGeometry y="54" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="&lt;b&gt;+ skill_id&lt;/b&gt; : VARCHAR(36) [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="gaps_table">
+          <mxGeometry y="76" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" value="+ priority : ENUM('high', 'medium')" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="gaps_table">
+          <mxGeometry y="98" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" value="+ gap_percentage : INT (Deficit %)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#fb7185;" vertex="1" parent="gaps_table">
+          <mxGeometry y="120" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="g6" value="+ readiness_percentage : INT DEFAULT 15" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="gaps_table">
+          <mxGeometry y="142" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="g7" value="+ description : TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="gaps_table">
+          <mxGeometry y="164" width="280" height="16" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: GOOGLE_COURSES -->
+        <mxCell id="courses_table" value="&lt;b&gt;GOOGLE_COURSES&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#38bdf8;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="150" width="270" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(50) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#38bdf8;" vertex="1" parent="courses_table">
+          <mxGeometry y="30" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="+ title : VARCHAR(255)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="courses_table">
+          <mxGeometry y="54" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="+ provider : VARCHAR(100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="courses_table">
+          <mxGeometry y="76" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="+ url : VARCHAR(500)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="courses_table">
+          <mxGeometry y="98" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="+ duration : VARCHAR(50)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="courses_table">
+          <mxGeometry y="120" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="+ level : ENUM('Beginner', 'Intermediate')" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="courses_table">
+          <mxGeometry y="142" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="+ free_type : VARCHAR(50) DEFAULT '100% Free'" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="courses_table">
+          <mxGeometry y="164" width="270" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: COURSE_SKILL_MAPPINGS -->
+        <mxCell id="course_skills_table" value="&lt;b&gt;COURSE_SKILL_MAPPINGS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#38bdf8;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="400" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cs1" value="&lt;b&gt;+ course_id&lt;/b&gt; : VARCHAR(50) [PK, FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#38bdf8;" vertex="1" parent="course_skills_table">
+          <mxGeometry y="30" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cs2" value="&lt;b&gt;+ skill_id&lt;/b&gt; : VARCHAR(36) [PK, FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#34d399;" vertex="1" parent="course_skills_table">
+          <mxGeometry y="54" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cs3" value="+ created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="course_skills_table">
+          <mxGeometry y="76" width="270" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: LINKEDIN_JOBS -->
+        <mxCell id="jobs_table" value="&lt;b&gt;LINKEDIN_JOBS&lt;/b&gt;" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#1e293b;strokeColor=#0284c7;fontColor=#ffffff;strokeWidth=2;swimlaneFillColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="780" y="550" width="250" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="j1" value="&lt;b&gt;+ id&lt;/b&gt; : VARCHAR(50) [PK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#38bdf8;" vertex="1" parent="jobs_table">
+          <mxGeometry y="30" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="j2" value="+ title : VARCHAR(150)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="54" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j3" value="+ company : VARCHAR(150)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="76" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j4" value="+ location : VARCHAR(120)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="98" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j5" value="+ job_type : VARCHAR(60)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="120" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j6" value="+ salary_range : VARCHAR(80)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="142" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j7" value="+ apply_url : VARCHAR(500)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#f8fafc;" vertex="1" parent="jobs_table">
+          <mxGeometry y="164" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="j8" value="+ posted_time : VARCHAR(50)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontColor=#94a3b8;" vertex="1" parent="jobs_table">
+          <mxGeometry y="186" width="250" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONSHIP CONNECTORS (EDGES) -->
+        <!-- USERS (1) -> (N) ANALYSIS_SCANS -->
+        <mxCell id="edge_user_scans" value="1 : N (performs)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#3b82f6;strokeWidth=2;fontColor=#93c5fd;fontSize=10;" edge="1" parent="1" source="users_table" target="scans_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SCANS (1) -> (N) SCAN_MATCHED_SKILLS -->
+        <mxCell id="edge_scans_matched" value="1 : N (matches)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#10b981;strokeWidth=2;fontColor=#6ee7b7;fontSize=10;" edge="1" parent="1" source="scans_table" target="matched_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SCANS (1) -> (N) SCAN_SKILL_GAPS -->
+        <mxCell id="edge_scans_gaps" value="1 : N (identifies deficit)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#f43f5e;strokeWidth=2;fontColor=#fda4af;fontSize=10;" edge="1" parent="1" source="scans_table" target="gaps_table">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="420" />
+              <mxPoint x="200" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- SKILLS (1) -> (N) SCAN_MATCHED_SKILLS -->
+        <mxCell id="edge_skills_matched" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#10b981;strokeWidth=1.5;fontColor=#6ee7b7;fontSize=10;" edge="1" parent="1" source="skills_table" target="matched_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SKILLS (1) -> (N) SCAN_SKILL_GAPS -->
+        <mxCell id="edge_skills_gaps" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;strokeColor=#f43f5e;strokeWidth=1.5;fontColor=#fda4af;fontSize=10;" edge="1" parent="1" source="skills_table" target="gaps_table">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="614" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- GOOGLE_COURSES (1) -> (N) COURSE_SKILL_MAPPINGS -->
+        <mxCell id="edge_courses_map" value="1 : N (teaches)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#7dd3fc;fontSize=10;" edge="1" parent="1" source="courses_table" target="course_skills_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SKILLS (1) -> (N) COURSE_SKILL_MAPPINGS -->
+        <mxCell id="edge_skills_coursemap" value="1 : N (covered by)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#10b981;strokeWidth=1.5;fontColor=#6ee7b7;fontSize=10;" edge="1" parent="1" source="skills_table" target="course_skills_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SKILLS (1) -> (N) LINKEDIN_JOBS (Requirements) -->
+        <mxCell id="edge_skills_jobs" value="1 : N (requires)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0284c7;strokeWidth=1.5;fontColor=#38bdf8;fontSize=10;" edge="1" parent="1" source="skills_table" target="jobs_table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LEGEND / INFO BOX -->
+        <mxCell id="legend_box" value="&lt;b&gt;ER Diagram Legend&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot;&gt;[PK]&lt;/font&gt; Primary Key&lt;br&gt;&lt;font color=&quot;#818cf8&quot;&gt;[FK]&lt;/font&gt; Foreign Key&lt;br&gt;&lt;font color=&quot;#34d399&quot;&gt;Green Box:&lt;/font&gt; Matched Skills (Strengths)&lt;br&gt;&lt;font color=&quot;#fb7185&quot;&gt;Red Box:&lt;/font&gt; Skill Gaps (Deficits)&lt;br&gt;&lt;font color=&quot;#38bdf8&quot;&gt;Blue Box:&lt;/font&gt; Google Courses &amp;amp; LinkedIn Jobs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f8fafc;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="550" width="270" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

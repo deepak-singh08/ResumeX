@@ -1,0 +1,6 @@
+{
+  "name": "ResumeX",
+  "description": "ResumeX – Resume Analyzer & Job Skill Gap Finder: A client-side tool with automated skill coverage, certificate paths, and job matching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

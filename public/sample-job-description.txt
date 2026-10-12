@@ -1,0 +1,27 @@
+Role: Full-Stack Cloud Software Engineer
+Company: CloudPulse Systems
+Location: Bengaluru, Karnataka, India (Hybrid)
+
+About the Role:
+CloudPulse Systems is seeking a talented Full-Stack Cloud Software Engineer to build resilient cloud-native applications and scalable distributed systems.
+
+Key Responsibilities:
+- Design, build, and maintain high-volume web applications using TypeScript, React.js, and Node.js.
+- Build clean, secured RESTful APIs and event-driven microservices.
+- Optimize database schemas and queries using PostgreSQL or MySQL with SQL standards.
+- Build and operate containerized workloads using Docker and Kubernetes (K8s).
+- Deploy and configure infrastructure on Amazon Web Services (AWS) using EC2, S3, IAM, and Lambda.
+- Automate testing and deployments through CI/CD pipelines (GitHub Actions, Jenkins).
+- Implement Infrastructure as Code (IaC) using Terraform.
+- Collaborate with cross-functional product teams using Agile/Scrum and Jira.
+- Write unit and integration tests with Jest or Cypress to maintain software quality.
+
+Required Qualifications & Skills:
+- Bachelor's or Master's degree in Computer Science, Information Technology, or equivalent experience.
+- Strong proficiency in modern JavaScript, TypeScript, React.js, and Node.js.
+- Strong practical experience with relational databases (PostgreSQL or MySQL).
+- Proficiency with Git version control and Linux/Unix command-line environments.
+- Experience with Docker containerization.
+- Hands-on familiarity or strong understanding of Cloud platforms (AWS, Azure, or GCP).
+- Experience or strong interest in Kubernetes (K8s) and CI/CD automation.
+- Knowledge of Microservices architecture and testing/QA methodologies.

@@ -1,0 +1,54 @@
+ARAVIND S. MENON
+Bengaluru, Karnataka, India | +91 98765 43210 | aravind.menon@email.com
+LinkedIn: linkedin.com/in/aravind-menon-dev | GitHub: github.com/aravindmenon
+
+PROFESSIONAL SUMMARY
+Motivated Computer Science graduate and Full-Stack Developer with 1+ years of project and internship experience developing reactive single-page applications and scalable RESTful microservices. Proficient in modern JavaScript (ES6+), TypeScript, React.js, and Node.js with SQL databases. Seeking an Associate Software Engineer or Full-Stack Web Developer role.
+
+EDUCATION
+B.Tech in Computer Science & Engineering (2022 - 2026)
+Vellore Institute of Technology (VIT)
+CGPA: 8.85 / 10.0
+Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming (Java), Database Management Systems, Web Technologies, Computer Networks.
+
+TECHNICAL SKILLS
+- Languages: JavaScript (ES6+), TypeScript, Java, Python, C++, HTML5, CSS3, SQL
+- Frontend: React.js, Next.js, Redux Toolkit, Tailwind CSS, Responsive Web Design
+- Backend & APIs: Node.js, Express.js, RESTful APIs, JWT Authentication, Microservices
+- Databases & Storage: PostgreSQL, MySQL, MongoDB, Redis
+- DevOps & Tooling: Git, GitHub, Docker, Postman, Linux (Ubuntu), Vite, npm
+- Methodologies: Agile / Scrum, Jira, Test-Driven Development (TDD) basics
+
+PROJECTS
+
+1. CampusKart - Student Peer-to-Peer E-Commerce Platform
+Tech Stack: React.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, Redis, Docker
+- Built an authenticated university marketplace allowing 3,500+ campus students to buy and resell textbooks, electronics, and supplies.
+- Architected RESTful backend endpoints in Node.js and Express; managed relational schema using PostgreSQL with indexed search queries.
+- Integrated Redis in-memory cache to cache active listings, reducing query response times by 48%.
+- Implemented state management using React Context and Redux Toolkit with responsive Tailwind CSS components.
+- Containerized the entire client and server using Docker and Docker Compose for reproducible local environments.
+
+2. HealthSync - Clinical Appointment & Patient Portal
+Tech Stack: React.js, Node.js, Express, MongoDB, Git, Postman
+- Developed a full-stack portal allowing patients to schedule medical consultations and view diagnostic reports.
+- Engineered role-based access control (RBAC) authentication with bcrypt password hashing and JSON Web Tokens (JWT).
+- Constructed 15+ RESTful API endpoints tested using Postman with comprehensive input validation.
+- Managed collaborative feature development following Git branching workflows (Gitflow).
+
+3. Algorithm Visualizer Interactive Web Tool
+Tech Stack: JavaScript (Vanilla ES6), HTML5 Canvas, CSS3
+- Designed an interactive visualizer illustrating pathfinding algorithms (Dijkstra, A*) and sorting routines (QuickSort, MergeSort).
+- Optimized animation frames with requestAnimationFrame to maintain a steady 60 FPS across desktop and mobile screens.
+
+EXPERIENCE
+Software Engineering Intern | ByteCraft Technologies (June 2025 - August 2025)
+Bengaluru, India (Hybrid)
+- Collaborated in a 6-person Agile/Scrum sprint team to deliver client-facing dashboard components in React and TypeScript.
+- Wrote modular backend endpoints in Node.js and optimized existing SQL queries in PostgreSQL, improving throughput by 22%.
+- Participated in weekly code reviews and sprint planning sessions using Jira and Git.
+
+CERTIFICATIONS & CO-CURRICULAR
+- Meta Front-End Developer Professional Certificate (Coursera)
+- HackerRank Certified: Problem Solving (Intermediate) & SQL (Advanced)
+- Finalist, Smart India Hackathon (SIH 2025) - Web Development & Civic Tech category

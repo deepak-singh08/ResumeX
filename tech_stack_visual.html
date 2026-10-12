@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeX — Project Tech Stack Infographic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .print-border { border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-10 px-4 antialiased selection:bg-blue-600 selection:text-white font-sans">
+  
+  <div class="max-w-5xl mx-auto">
+    <!-- Top Action Bar -->
+    <div class="flex justify-between items-center mb-8 no-print">
+      <span class="text-xs tracking-wider uppercase font-semibold text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full">
+        Project Architecture &amp; Tech Stack
+      </span>
+      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2">
+        🖨️ Print / Save as PDF
+      </button>
+    </div>
+
+    <!-- Main Title Card (Root Node) -->
+    <div class="text-center mb-12">
+      <div class="inline-block p-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500 rounded-2xl shadow-2xl shadow-blue-500/10 mb-4">
+        <div class="bg-slate-900 px-8 py-5 rounded-xl border border-slate-800">
+          <span class="text-xs uppercase tracking-widest text-blue-400 font-bold">System Architecture</span>
+          <h1 class="text-3xl md:text-4xl font-extrabold text-white mt-1">RESUMEX TECH STACK</h1>
+          <p class="text-sm text-slate-400 mt-1">AI ATS Resume Analyzer &amp; Skill Gap Detection Platform</p>
+        </div>
+      </div>
+
+      <!-- Connector line down -->
+      <div class="w-0.5 h-8 bg-gradient-to-b from-blue-500 to-slate-700 mx-auto"></div>
+      <div class="w-3/4 max-w-xl h-0.5 bg-slate-700 mx-auto"></div>
+    </div>
+
+    <!-- Two Main Pillars (Frontend & Backend) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+
+      <!-- ================= LEFT COLUMN: FRONT END ================= -->
+      <div class="bg-slate-900/80 border border-blue-500/30 rounded-2xl p-6 shadow-xl relative overflow-hidden backdrop-blur-sm">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
+
+        <!-- Pillar Header -->
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-xl text-blue-400">
+            ⚡
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-wide">FRONT END</h2>
+            <p class="text-xs text-blue-400">User Interface &amp; Client Application</p>
+          </div>
+        </div>
+
+        <!-- Frontend Sub-categories -->
+        <div class="space-y-4">
+          <!-- 1. Framework & Core -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-blue-400">UI Framework &amp; Core</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-blue-950/80 text-blue-200 border border-blue-800/50 px-3 py-1 rounded-lg text-xs font-medium">React 19 (Hooks, SPA)</span>
+              <span class="bg-blue-950/80 text-blue-200 border border-blue-800/50 px-3 py-1 rounded-lg text-xs font-medium">React DOM v19</span>
+            </div>
+          </div>
+
+          <!-- 2. Languages -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-blue-400">Programming Languages</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">TypeScript v7 (Strict Types)</span>
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">JavaScript (ES2024+)</span>
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">HTML5 &amp; CSS3</span>
+            </div>
+          </div>
+
+          <!-- 3. Styling & UI Design System -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-blue-400">Styling &amp; Design System</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-cyan-950/80 text-cyan-200 border border-cyan-800/50 px-3 py-1 rounded-lg text-xs font-medium">Tailwind CSS v4</span>
+              <span class="bg-indigo-950/80 text-indigo-200 border border-indigo-800/50 px-3 py-1 rounded-lg text-xs font-medium">Lucide React (Vector Icons)</span>
+              <span class="bg-purple-950/80 text-purple-200 border border-purple-800/50 px-3 py-1 rounded-lg text-xs font-medium">Motion (Smooth Animations)</span>
+            </div>
+          </div>
+
+          <!-- 4. Tooling & Client Parsers -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-blue-400">Build Tooling &amp; Parsers</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-amber-950/80 text-amber-200 border border-amber-800/50 px-3 py-1 rounded-lg text-xs font-medium">Vite 8 (Fast Bundler &amp; HMR)</span>
+              <span class="bg-emerald-950/80 text-emerald-200 border border-emerald-800/50 px-3 py-1 rounded-lg text-xs font-medium">PDF.js (Client-side Resume Parser)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= RIGHT COLUMN: BACK END & AI ================= -->
+      <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-6 shadow-xl relative overflow-hidden backdrop-blur-sm">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+
+        <!-- Pillar Header -->
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xl text-emerald-400">
+            🛠️
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-wide">BACK END &amp; AI</h2>
+            <p class="text-xs text-emerald-400">Server, Intelligence &amp; Data Logic</p>
+          </div>
+        </div>
+
+        <!-- Backend Sub-categories -->
+        <div class="space-y-4">
+          <!-- 1. Runtime & Server Framework -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-emerald-400">Runtime &amp; Server</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-emerald-950/80 text-emerald-200 border border-emerald-800/50 px-3 py-1 rounded-lg text-xs font-medium">Node.js (LTS Engine)</span>
+              <span class="bg-emerald-950/80 text-emerald-200 border border-emerald-800/50 px-3 py-1 rounded-lg text-xs font-medium">Express.js (REST API Server)</span>
+              <span class="bg-emerald-950/80 text-emerald-200 border border-emerald-800/50 px-3 py-1 rounded-lg text-xs font-medium">TSX / ESBuild Execution</span>
+            </div>
+          </div>
+
+          <!-- 2. AI & LLM Engine -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-emerald-400">AI &amp; NLP Model</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-purple-950/80 text-purple-200 border border-purple-800/50 px-3 py-1 rounded-lg text-xs font-medium">Google Gemini API</span>
+              <span class="bg-purple-950/80 text-purple-200 border border-purple-800/50 px-3 py-1 rounded-lg text-xs font-medium">@google/genai SDK v2.4.0</span>
+              <span class="bg-purple-950/80 text-purple-200 border border-purple-800/50 px-3 py-1 rounded-lg text-xs font-medium">Structured Prompting</span>
+            </div>
+          </div>
+
+          <!-- 3. ATS Algorithms & Business Logic -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-emerald-400">ATS Algorithms &amp; Logic</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-teal-950/80 text-teal-200 border border-teal-800/50 px-3 py-1 rounded-lg text-xs font-medium">Keyword Extraction Algorithm</span>
+              <span class="bg-teal-950/80 text-teal-200 border border-teal-800/50 px-3 py-1 rounded-lg text-xs font-medium">Weighted ATS Match Scoring</span>
+              <span class="bg-teal-950/80 text-teal-200 border border-teal-800/50 px-3 py-1 rounded-lg text-xs font-medium">Skill Gap Matrix</span>
+            </div>
+          </div>
+
+          <!-- 4. Data Persistence & Architecture -->
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-emerald-500/40 transition">
+            <span class="text-xs uppercase font-bold tracking-wider text-emerald-400">Data &amp; Persistence</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Browser LocalStorage API</span>
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">JSON Data Schemas</span>
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Dotenv Environment Security</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Summary Bar / Quick Notes for Viva -->
+    <div class="mt-10 bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center">
+      <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-2">Teacher &amp; Viva One-Liner Summary</h3>
+      <p class="text-sm text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        <strong class="text-white">ResumeX</strong> is built on a modern <span class="text-blue-400 font-semibold">React 19 + TypeScript</span> frontend bundled with <span class="text-blue-400 font-semibold">Vite</span> and styled with <span class="text-cyan-400 font-semibold">Tailwind CSS</span>. The backend and processing pipeline utilizes <span class="text-emerald-400 font-semibold">Node.js + Express</span> along with <span class="text-purple-400 font-semibold">Google Gemini AI</span> and custom algorithmic ATS parsers to deliver real-time resume scores and actionable skill gap recommendations.
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

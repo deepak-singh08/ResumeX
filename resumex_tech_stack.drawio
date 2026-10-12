@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net" modified="2026-10-08T04:35:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="ResumeX_TechStack" name="ResumeX Tech Stack Hierarchy">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" background="#0F172A" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- MAIN TITLE / ROOT NODE -->
+        <mxCell id="title_node" value="&lt;b style=&quot;font-size: 20px; color: #FFFFFF;&quot;&gt;RESUMEX TECH STACK&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size: 13px; color: #94A3B8;&quot;&gt;AI ATS Resume Analyzer &amp; Skill Gap Platform&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#3B82F6;strokeWidth=3;arcSize=18;shadow=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="400" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- BRANCH 1: FRONT END -->
+        <mxCell id="frontend_branch" value="&lt;b style=&quot;font-size: 16px; color: #60A5FA;&quot;&gt;⚡ FRONT END&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size: 12px; color: #CBD5E1;&quot;&gt;Client-Side &amp; User Interface&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#60A5FA;strokeWidth=2;arcSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="250" y="170" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- BRANCH 2: BACK END & AI -->
+        <mxCell id="backend_branch" value="&lt;b style=&quot;font-size: 16px; color: #34D399;&quot;&gt;🛠️ BACK END &amp; AI&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size: 12px; color: #CBD5E1;&quot;&gt;Server, AI Engine &amp; Data Pipeline&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064E3B;strokeColor=#34D399;strokeWidth=2;arcSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="170" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECT ROOT TO FRONTEND & BACKEND -->
+        <mxCell id="e_root_fe" edge="1" parent="1" source="title_node" target="frontend_branch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3B82F6;strokeWidth=3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_root_be" edge="1" parent="1" source="title_node" target="backend_branch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FRONTEND CATEGORIES -->
+        <!-- FE 1: Core Framework -->
+        <mxCell id="fe_cat1" value="&lt;b style=&quot;color: #38BDF8;&quot;&gt;Framework / Library&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• React 19&lt;br/&gt;• React DOM&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- FE 2: Language -->
+        <mxCell id="fe_cat2" value="&lt;b style=&quot;color: #38BDF8;&quot;&gt;Language &amp; Types&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• TypeScript v7&lt;br/&gt;• JavaScript (ES6+)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- FE 3: Styling & UI -->
+        <mxCell id="fe_cat3" value="&lt;b style=&quot;color: #38BDF8;&quot;&gt;Styling &amp; Icons&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Tailwind CSS v4&lt;br/&gt;• Lucide React Icons&lt;br/&gt;• Motion Animations&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="460" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- FE 4: Tooling & Parsers -->
+        <mxCell id="fe_cat4" value="&lt;b style=&quot;color: #38BDF8;&quot;&gt;Build &amp; Parsing&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Vite 8 (Bundler)&lt;br/&gt;• PDF.js Text Parser&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECT FE BRANCH TO FE CATEGORIES -->
+        <mxCell id="e_fe_c1" edge="1" parent="1" source="frontend_branch" target="fe_cat1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#60A5FA;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fe_c2" edge="1" parent="1" source="frontend_branch" target="fe_cat2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#60A5FA;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fe_c3" edge="1" parent="1" source="frontend_branch" target="fe_cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#60A5FA;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fe_c4" edge="1" parent="1" source="frontend_branch" target="fe_cat4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#60A5FA;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BACKEND CATEGORIES -->
+        <!-- BE 1: Runtime & Server -->
+        <mxCell id="be_cat1" value="&lt;b style=&quot;color: #4ADE80;&quot;&gt;Runtime &amp; Server&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Node.js Engine&lt;br/&gt;• Express.js Server&lt;br/&gt;• TSX / ESBuild&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#059669;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="860" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- BE 2: AI & LLM Engine -->
+        <mxCell id="be_cat2" value="&lt;b style=&quot;color: #4ADE80;&quot;&gt;AI &amp; NLP Model&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Google Gemini API&lt;br/&gt;• @google/genai SDK&lt;br/&gt;• Prompt Engineering&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#059669;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- BE 3: ATS Algorithm -->
+        <mxCell id="be_cat3" value="&lt;b style=&quot;color: #4ADE80;&quot;&gt;ATS Engine &amp; Logic&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Keyword Extractor&lt;br/&gt;• Weighted Scoring&lt;br/&gt;• Skill Gap Analysis&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#059669;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="280" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- BE 4: Storage & Data -->
+        <mxCell id="be_cat4" value="&lt;b style=&quot;color: #4ADE80;&quot;&gt;Storage &amp; Data&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;color: #FFFFFF;&quot;&gt;• Browser LocalStorage&lt;br/&gt;• JSON Data Models&lt;br/&gt;• State Sync Engine&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#059669;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECT BE BRANCH TO BE CATEGORIES -->
+        <mxCell id="e_be_c1" edge="1" parent="1" source="backend_branch" target="be_cat1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_be_c2" edge="1" parent="1" source="backend_branch" target="be_cat2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_be_c3" edge="1" parent="1" source="backend_branch" target="be_cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_be_c4" edge="1" parent="1" source="backend_branch" target="be_cat4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34D399;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,270 @@
+<mxfile host="app.diagrams.net" modified="2026-10-07T20:05:00.000Z" agent="ResumeX Academic Chen ER" version="22.0.0" type="device">
+  <diagram name="ResumeX Chen ER Diagram" id="resumex-chen-er">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- HEADER & TITLE -->
+        <mxCell id="title_banner" value="ResumeX - Academic ER Diagram (Chen's Notation)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="450" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="title_legend" value="Teacher Reference: [Rectangles = Entities] | [Diamonds = Relationships] | [Ovals/Ellipses = Attributes] | [Underlined = Primary Key]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=2;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="800" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- ENTITY 1: USER -->
+        <!-- ========================================== -->
+        <mxCell id="ent_user" value="&lt;b&gt;USER&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=2;fontSize=14;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="180" y="300" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- USER Attributes (Ellipses) -->
+        <mxCell id="u_attr_id" value="&lt;u&gt;user_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;fontStyle=1;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u_attr_email" value="email" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u_attr_pass" value="password" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u_attr_name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="70" y="410" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u_attr_role" value="role" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=11;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="190" y="430" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: USER Attributes -->
+        <mxCell id="e_u_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="u_attr_id" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_u_email" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="u_attr_email" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_u_pass" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="u_attr_pass" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_u_name" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="u_attr_name" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_u_role" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="u_attr_role" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- RELATIONSHIP 1: PERFORMS (USER -> SCAN) -->
+        <!-- ========================================== -->
+        <mxCell id="rel_performs" value="&lt;b&gt;PERFORMS&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=2;fontSize=11;fontColor=#854d0e;" vertex="1" parent="1">
+          <mxGeometry x="420" y="295" width="130" height="70" as="geometry" />
+        </mxCell>
+        <!-- Line USER to PERFORMS (1) -->
+        <mxCell id="e_user_performs" value="1" style="endArrow=none;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_user" target="rel_performs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Line PERFORMS to SCAN (N) -->
+        <mxCell id="e_performs_scan" value="N" style="endArrow=none;html=1;strokeColor=#6366f1;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_performs" target="ent_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- ENTITY 2: RESUME_SCAN -->
+        <!-- ========================================== -->
+        <mxCell id="ent_scan" value="&lt;b&gt;RESUME_SCAN&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=2;fontSize=14;fontColor=#312e81;" vertex="1" parent="1">
+          <mxGeometry x="660" y="300" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SCAN Attributes (Ellipses) -->
+        <mxCell id="s_attr_id" value="&lt;u&gt;scan_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontSize=11;fontStyle=1;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="610" y="190" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_attr_title" value="job_title" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontSize=11;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="720" y="190" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_attr_score" value="match_score" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontSize=11;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="630" y="420" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_attr_rating" value="rating_label" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontSize=11;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="740" y="420" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: SCAN Attributes -->
+        <mxCell id="e_s_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="s_attr_id" target="ent_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_s_title" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="s_attr_title" target="ent_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_s_score" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="s_attr_score" target="ent_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_s_rating" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="s_attr_rating" target="ent_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- RELATIONSHIP 2: MATCHES (Strength) -->
+        <!-- ========================================== -->
+        <mxCell id="rel_matches" value="&lt;b&gt;MATCHES&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#16a34a;strokeWidth=2;fontSize=11;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="930" y="180" width="130" height="70" as="geometry" />
+        </mxCell>
+        <!-- Attribute on Relationship MATCHES -->
+        <mxCell id="m_attr_strength" value="strength_%" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#22c55e;fontSize=10;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="955" y="120" width="80" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="e_m_strength" style="endArrow=none;html=1;strokeColor=#16a34a;strokeWidth=1;" edge="1" parent="1" source="m_attr_strength" target="rel_matches"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- SCAN to MATCHES (M) -->
+        <mxCell id="e_scan_matches" value="M" style="endArrow=none;html=1;strokeColor=#16a34a;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_scan" target="rel_matches"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- MATCHES to SKILL (N) -->
+        <mxCell id="e_matches_skill" value="N" style="endArrow=none;html=1;strokeColor=#16a34a;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_matches" target="ent_skill"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- RELATIONSHIP 3: HAS_GAP (Deficit) -->
+        <!-- ========================================== -->
+        <mxCell id="rel_gap" value="&lt;b&gt;HAS_GAP&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fecdd3;strokeColor=#e11d48;strokeWidth=2;fontSize=11;fontColor=#881337;" vertex="1" parent="1">
+          <mxGeometry x="930" y="410" width="130" height="70" as="geometry" />
+        </mxCell>
+        <!-- Attributes on Relationship HAS_GAP -->
+        <mxCell id="g_attr_deficit" value="deficit_%" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#f43f5e;fontSize=10;fontColor=#9f1239;" vertex="1" parent="1">
+          <mxGeometry x="900" y="500" width="80" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="g_attr_priority" value="priority" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#f43f5e;fontSize=10;fontColor=#9f1239;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="500" width="80" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g_deficit" style="endArrow=none;html=1;strokeColor=#e11d48;strokeWidth=1;" edge="1" parent="1" source="g_attr_deficit" target="rel_gap"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_g_priority" style="endArrow=none;html=1;strokeColor=#e11d48;strokeWidth=1;" edge="1" parent="1" source="g_attr_priority" target="rel_gap"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- SCAN to HAS_GAP (M) -->
+        <mxCell id="e_scan_gap" value="M" style="endArrow=none;html=1;strokeColor=#e11d48;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_scan" target="rel_gap"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- HAS_GAP to SKILL (N) -->
+        <mxCell id="e_gap_skill" value="N" style="endArrow=none;html=1;strokeColor=#e11d48;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_gap" target="ent_skill"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- ENTITY 3: SKILL (Master Dictionary) -->
+        <!-- ========================================== -->
+        <mxCell id="ent_skill" value="&lt;b&gt;SKILL&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=2;fontSize=14;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="300" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SKILL Attributes (Ellipses) -->
+        <mxCell id="sk_attr_id" value="&lt;u&gt;skill_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#22c55e;fontSize=11;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="240" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sk_attr_name" value="skill_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#22c55e;fontSize=11;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="300" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sk_attr_cat" value="category" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#22c55e;fontSize=11;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="360" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: SKILL Attributes -->
+        <mxCell id="e_sk_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="sk_attr_id" target="ent_skill"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_sk_name" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="sk_attr_name" target="ent_skill"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_sk_cat" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="sk_attr_cat" target="ent_skill"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- RELATIONSHIP 4: BRIDGED_BY (Skill -> Course) -->
+        <!-- ========================================== -->
+        <mxCell id="rel_bridged" value="&lt;b&gt;BRIDGED_BY&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#bae6fd;strokeColor=#0284c7;strokeWidth=2;fontSize=11;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="470" width="130" height="70" as="geometry" />
+        </mxCell>
+        <!-- SKILL to BRIDGED_BY (N) -->
+        <mxCell id="e_skill_bridged" value="N" style="endArrow=none;html=1;strokeColor=#0284c7;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_skill" target="rel_bridged"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- BRIDGED_BY to GOOGLE_COURSE (M) -->
+        <mxCell id="e_bridged_course" value="M" style="endArrow=none;html=1;strokeColor=#0284c7;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_bridged" target="ent_course"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- ENTITY 4: GOOGLE_COURSE -->
+        <!-- ========================================== -->
+        <mxCell id="ent_course" value="&lt;b&gt;GOOGLE_COURSE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=2;fontSize=14;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- GOOGLE_COURSE Attributes (Ellipses) -->
+        <mxCell id="c_attr_id" value="&lt;u&gt;course_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;fontSize=11;fontStyle=1;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="590" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_attr_title" value="title" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;fontSize=11;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="650" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_attr_provider" value="provider" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;fontSize=11;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="710" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_attr_url" value="free_url" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;fontSize=11;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="750" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: COURSE Attributes -->
+        <mxCell id="e_c_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="c_attr_id" target="ent_course"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_c_title" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="c_attr_title" target="ent_course"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_c_provider" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="c_attr_provider" target="ent_course"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_c_url" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="c_attr_url" target="ent_course"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- RELATIONSHIP 5: REQUIRES (Job -> Skill) -->
+        <!-- ========================================== -->
+        <mxCell id="rel_requires" value="&lt;b&gt;REQUIRES&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;strokeWidth=2;fontSize=11;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="635" width="130" height="70" as="geometry" />
+        </mxCell>
+        <!-- LINKEDIN_JOB to REQUIRES (N) -->
+        <mxCell id="e_job_requires" value="N" style="endArrow=none;html=1;strokeColor=#ea580c;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_job" target="rel_requires"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- REQUIRES to SKILL (M) -->
+        <mxCell id="e_requires_skill" value="M" style="endArrow=none;html=1;strokeColor=#ea580c;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_requires" target="ent_skill">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1080" y="670" /><mxPoint x="1140" y="420" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- ENTITY 5: LINKEDIN_JOB -->
+        <!-- ========================================== -->
+        <mxCell id="ent_job" value="&lt;b&gt;LINKEDIN_JOB&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=2;fontSize=14;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="640" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- JOB Attributes (Ellipses) -->
+        <mxCell id="j_attr_id" value="&lt;u&gt;job_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontSize=11;fontStyle=1;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="540" y="620" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="j_attr_title" value="title" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontSize=11;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="520" y="680" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="j_attr_company" value="company" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontSize=11;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="620" y="740" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="j_attr_loc" value="location" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontSize=11;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="730" y="740" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: JOB Attributes -->
+        <mxCell id="e_j_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="j_attr_id" target="ent_job"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_j_title" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="j_attr_title" target="ent_job"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_j_company" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="j_attr_company" target="ent_job"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_j_loc" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="j_attr_loc" target="ent_job"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+
+        <!-- ========================================== -->
+        <!-- ENTITY 6: ADMIN & AUDIT -->
+        <!-- ========================================== -->
+        <mxCell id="ent_admin" value="&lt;b&gt;ADMIN&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=14;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="180" y="110" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ADMIN Attributes (Ellipses) -->
+        <mxCell id="a_attr_id" value="&lt;u&gt;admin_id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;fontSize=11;fontStyle=1;fontColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_attr_access" value="permissions" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;fontSize=11;fontColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="50" y="140" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_id" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="a_attr_id" target="ent_admin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a_access" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.5;" edge="1" parent="1" source="a_attr_access" target="ent_admin"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- RELATIONSHIP 6: MANAGES (Admin -> User) -->
+        <mxCell id="rel_manages" value="&lt;b&gt;MANAGES&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=2;fontSize=11;fontColor=#854d0e;" vertex="1" parent="1">
+          <mxGeometry x="190" y="200" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_manages" value="1" style="endArrow=none;html=1;strokeColor=#d97706;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_admin" target="rel_manages"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_manages_user" value="N" style="endArrow=none;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_manages" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ========================================== -->
+        <!-- CHEN NOTATION LEGEND (FOR VIVA & TEACHER) -->
+        <!-- ========================================== -->
+        <mxCell id="legend_group" value="&lt;b&gt;CHEN NOTATION RULES (College / Teacher Standard)&lt;/b&gt;&lt;br&gt;&lt;br&gt;1. &lt;b&gt;Rectangle (🟦)&lt;/b&gt; : Entity Set (USER, RESUME_SCAN, SKILL, etc.)&lt;br&gt;2. &lt;b&gt;Diamond (🔶)&lt;/b&gt; : Relationship Set (PERFORMS, MATCHES, HAS_GAP)&lt;br&gt;3. &lt;b&gt;Oval / Ellipse (⭕)&lt;/b&gt; : Attribute (name, email, score, etc.)&lt;br&gt;4. &lt;b&gt;Underlined Attribute (<u>key</u>)&lt;/b&gt; : Primary Key (Unique Identifier)&lt;br&gt;5. &lt;b&gt;Line Labels (1, N, M)&lt;/b&gt; : Mapping Cardinality (1-to-N, M-to-N)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=1.5;fontColor=#0f172a;align=left;spacingLeft=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="550" width="440" height="150" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
