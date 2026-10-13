@@ -275,6 +275,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <th className="py-2.5 px-3 font-semibold">User</th>
                   <th className="py-2.5 px-3 font-semibold">Email</th>
                   <th className="py-2.5 px-3 font-semibold">Role</th>
+                  <th className="py-2.5 px-3 font-semibold">Verification</th>
                   <th className="py-2.5 px-3 font-semibold">Scans Run</th>
                   <th className="py-2.5 px-3 font-semibold">Joined Date</th>
                 </tr>
@@ -299,6 +300,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       }`}>
                         {u.role.toUpperCase()}
                       </span>
+                    </td>
+                    <td className="py-3 px-3">
+                      {u.isEmailVerified || u.role === 'admin' ? (
+                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-semibold">
+                          <CheckCircle2 className="w-3 h-3" />
+                          OTP Verified
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                          Unverified
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-slate-300 font-semibold">
                       {u.scansCount || 0}

@@ -1,8 +1,9 @@
 import React from 'react';
 
 interface ResumeXLogoProps {
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   showText?: boolean;
+  showTagline?: boolean;
   className?: string;
   theme?: 'blue' | 'amber';
   subtitle?: string;
@@ -11,137 +12,211 @@ interface ResumeXLogoProps {
 export const ResumeXLogo: React.FC<ResumeXLogoProps> = ({
   size = 'md',
   showText = true,
+  showTagline = false,
   className = '',
   theme = 'blue',
   subtitle
 }) => {
   const sizeMap = {
+    xs: 'w-6 h-6',
     sm: 'w-8 h-8',
     md: 'w-10 h-10',
-    lg: 'w-13 h-13',
-    xl: 'w-16 h-16'
+    lg: 'w-14 h-14',
+    xl: 'w-18 h-18',
+    '2xl': 'w-24 h-24'
   };
 
   const textMap = {
+    xs: 'text-sm',
     sm: 'text-base',
     md: 'text-xl',
     lg: 'text-2xl',
-    xl: 'text-3xl'
+    xl: 'text-3xl',
+    '2xl': 'text-4xl'
   };
 
   const isAmber = theme === 'amber';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {/* Modern High-Tech Vector Logo Emblem */}
+    <div className={`inline-flex items-center gap-3 ${className}`}>
+      {/* Official ResumeX Vector Logo Emblem */}
       <div className={`relative ${sizeMap[size]} shrink-0 group`}>
         {/* Ambient Glow Backdrop */}
         <div
-          className={`absolute -inset-1 rounded-2xl blur-md opacity-60 group-hover:opacity-90 transition duration-300 ${
+          className={`absolute -inset-1 rounded-2xl blur-md opacity-50 group-hover:opacity-85 transition duration-300 ${
             isAmber
               ? 'bg-gradient-to-r from-amber-500 to-orange-500'
-              : 'bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400'
+              : 'bg-gradient-to-r from-cyan-500 via-blue-600 to-emerald-400'
           }`}
         />
 
-        {/* Vector SVG Emblem - Never crops, never breaks, razor sharp */}
+        {/* Vector SVG Emblem - Exact replica of uploaded ResumeX Brand Icon */}
         <svg
-          viewBox="0 0 48 48"
+          viewBox="0 0 120 120"
           fill="none"
-          className="relative w-full h-full drop-shadow-md transform transition-transform group-hover:scale-105 duration-200"
+          xmlns="http://www.w3.org/2000/svg"
+          className="relative w-full h-full drop-shadow-lg transform transition-transform group-hover:scale-105 duration-200"
         >
           <defs>
-            <linearGradient id={`rx-bg-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={isAmber ? "#291805" : "#0c1322"} />
-              <stop offset="50%" stopColor={isAmber ? "#451a03" : "#172554"} />
-              <stop offset="100%" stopColor={isAmber ? "#1c0b02" : "#030712"} />
-            </linearGradient>
+            <radialGradient id={`rx-bg-${theme}`} cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stopColor={isAmber ? "#291805" : "#0f172a"} />
+              <stop offset="65%" stopColor={isAmber ? "#1c0b02" : "#080d19"} />
+              <stop offset="100%" stopColor={isAmber ? "#0f0501" : "#030611"} />
+            </radialGradient>
 
             <linearGradient id={`rx-border-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={isAmber ? "#fbbf24" : "#38bdf8"} stopOpacity="0.9" />
-              <stop offset="50%" stopColor={isAmber ? "#f97316" : "#6366f1"} stopOpacity="0.4" />
-              <stop offset="100%" stopColor={isAmber ? "#ea580c" : "#2563eb"} stopOpacity="0.9" />
+              <stop offset="0%" stopColor={isAmber ? "#fbbf24" : "#38bdf8"} stopOpacity="0.7" />
+              <stop offset="50%" stopColor={isAmber ? "#f97316" : "#1e293b"} stopOpacity="0.3" />
+              <stop offset="100%" stopColor={isAmber ? "#ea580c" : "#10b981"} stopOpacity="0.7" />
             </linearGradient>
 
-            <linearGradient id={`rx-neon-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={isAmber ? "#fde047" : "#38bdf8"} />
-              <stop offset="100%" stopColor={isAmber ? "#f97316" : "#2563eb"} />
+            <linearGradient id={`rx-cyan-${theme}`} x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isAmber ? "#f59e0b" : "#00d2ff"} />
+              <stop offset="60%" stopColor={isAmber ? "#fbbf24" : "#3a7bd5"} />
+              <stop offset="100%" stopColor="#ffffff" />
             </linearGradient>
 
-            <linearGradient id={`rx-accent-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={isAmber ? "#fb923c" : "#818cf8"} />
-              <stop offset="100%" stopColor={isAmber ? "#ef4444" : "#06b6d4"} />
+            <linearGradient id={`rx-arrow-${theme}`} x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={isAmber ? "#d97706" : "#059669"} />
+              <stop offset="45%" stopColor={isAmber ? "#f59e0b" : "#10b981"} />
+              <stop offset="100%" stopColor={isAmber ? "#fde68a" : "#34d399"} />
             </linearGradient>
+
+            <linearGradient id={`rx-backslash-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={isAmber ? "#f59e0b" : "#10b981"} />
+              <stop offset="100%" stopColor={isAmber ? "#b45309" : "#047857"} />
+            </linearGradient>
+
+            <linearGradient id={`rx-rbody-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="75%" stopColor="#f8fafc" />
+              <stop offset="100%" stopColor="#cbd5e1" />
+            </linearGradient>
+
+            <filter id={`rx-shadow-${theme}`} x="-20%" y="-20%" width="150%" height="150%">
+              <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" floodColor="#000000" floodOpacity="0.7" />
+            </filter>
+
+            <filter id={`rx-glow-${theme}`} x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3.5" floodColor={isAmber ? "#f59e0b" : "#10b981"} floodOpacity="0.5" />
+            </filter>
           </defs>
 
-          {/* Rounded Squircle Container */}
+          {/* Squircle Base Container */}
           <rect
-            x="1.5"
-            y="1.5"
-            width="45"
-            height="45"
-            rx="12"
+            x="2"
+            y="2"
+            width="116"
+            height="116"
+            rx="30"
             fill={`url(#rx-bg-${theme})`}
             stroke={`url(#rx-border-${theme})`}
-            strokeWidth="1.5"
+            strokeWidth="2"
           />
 
-          {/* Minimalist Resume Document Sheet */}
-          <path
-            d="M12 11C12 9.89543 12.8954 9 14 9H24.5L32 16.5V37C32 38.1046 31.1046 39 30 39H14C12.8954 39 12 38.1046 12 37V11Z"
-            fill={isAmber ? "#3c1b06" : "#1e293b"}
-            fillOpacity="0.85"
-            stroke={isAmber ? "#78350f" : "#334155"}
-            strokeWidth="1.2"
-          />
-          {/* Folded Sheet Corner */}
-          <path
-            d="M24 9V16.5H32"
-            stroke={isAmber ? "#9a3412" : "#475569"}
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
+          {/* Internal Emblem Group */}
+          <g transform="translate(14, 18)">
+            {/* X Backslash (bottom-left to top-right pass behind) */}
+            <path
+              d="M44 38 L68 64 C69.5 65.5 72 65.5 73.5 64 C75 62.5 75 60 73.5 58.5 L50 33 Z"
+              fill={`url(#rx-backslash-${theme})`}
+              filter={`url(#rx-shadow-${theme})`}
+            />
 
-          {/* Resume Data Indicator Lines */}
-          <line x1="16" y1="15" x2="21" y2="15" stroke={isAmber ? "#fbbf24" : "#38bdf8"} strokeWidth="1.6" strokeLinecap="round" />
-          <line x1="16" y1="20" x2="23" y2="20" stroke={isAmber ? "#d97706" : "#64748b"} strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.7" />
-          <line x1="16" y1="25" x2="20" y2="25" stroke={isAmber ? "#d97706" : "#64748b"} strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.7" />
+            {/* Cyan Swoosh on R's Lower Left Foot */}
+            <path
+              d="M8 38 C8 48 12 58 20 62 C22 63 24 61.5 24 59.5 C24 52 24 45 24 38 Z"
+              fill={`url(#rx-cyan-${theme})`}
+            />
 
-          {/* Futuristic Glowing "X" Crosshair */}
-          <line
-            x1="22"
-            y1="19"
-            x2="35"
-            y2="33"
-            stroke={`url(#rx-neon-${theme})`}
-            strokeWidth="3.6"
-            strokeLinecap="round"
-          />
-          <line
-            x1="35"
-            y1="19"
-            x2="22"
-            y2="33"
-            stroke={`url(#rx-accent-${theme})`}
-            strokeWidth="3.6"
-            strokeLinecap="round"
-          />
+            {/* Main Stylized White "R" */}
+            <path
+              d="M8 10 
+                 C8 7 10 5 13 5 
+                 L35 5 
+                 C45 5 52 11 52 21 
+                 C52 29 46 34 38 36 
+                 L48 58 
+                 C49 60.5 47 63 44 63 
+                 L37 63 
+                 C35 63 33.5 61.8 32.5 60 
+                 L24 41 
+                 L24 59 
+                 C24 61.2 22.2 63 20 63 
+                 L12 63 
+                 C9.8 63 8 61.2 8 59 
+                 Z"
+              fill={`url(#rx-rbody-${theme})`}
+              filter={`url(#rx-shadow-${theme})`}
+            />
 
-          {/* Central Match Fusion Glow Dot */}
-          <circle cx="28.5" cy="26" r="2.2" fill="#ffffff" />
+            {/* Inside the R Loop: Resume Profile ID Card */}
+            <rect
+              x="18"
+              y="11"
+              width="26"
+              height="20"
+              rx="3.5"
+              fill="#090d16"
+              stroke="#1e293b"
+              strokeWidth="1.4"
+            />
+
+            {/* User Avatar inside Resume Card */}
+            <circle cx="25" cy="18" r="2.8" fill="#ffffff" />
+            <path d="M21 27 C21 23.5 23 22.5 25 22.5 C27 22.5 29 23.5 29 27 Z" fill="#ffffff" />
+
+            {/* Text Lines inside Resume Card */}
+            <line x1="31" y1="17" x2="40" y2="17" stroke={isAmber ? "#fbbf24" : "#38bdf8"} strokeWidth="1.8" strokeLinecap="round" />
+            <line x1="31" y1="21.5" x2="38.5" y2="21.5" stroke="#94a3b8" strokeWidth="1.6" strokeLinecap="round" />
+            <line x1="31" y1="26" x2="39.5" y2="26" stroke="#64748b" strokeWidth="1.5" strokeLinecap="round" />
+
+            {/* Upward Growth Arrow (Slash of the "X") */}
+            <g filter={`url(#rx-glow-${theme})`}>
+              <path
+                d="M36 62 
+                   C34.5 63.5 32 63.5 30.5 62 
+                   C29 60.5 29 58 30.5 56.5 
+                   L56 26 
+                   L51 26 
+                   C49.5 26 48.8 24.2 49.8 23.2 
+                   L62 10.5 
+                   C63 9.5 64.8 10.2 64.8 11.8 
+                   L64.8 24 
+                   C64.8 25.5 63 26.2 62 25.2 
+                   L62 20 
+                   L36 62 Z"
+                fill={`url(#rx-arrow-${theme})`}
+              />
+            </g>
+          </g>
         </svg>
       </div>
 
-      {/* Brand Typography */}
+      {/* Brand Typography & Official Tagline */}
       {showText && (
         <div className="flex flex-col">
-          <span className={`font-extrabold tracking-tight text-white font-sans ${textMap[size]} leading-none`}>
-            Resume<span className={isAmber ? 'text-amber-400' : 'text-blue-500'}>X</span>
-          </span>
-          {subtitle && (
-            <span className="text-[10px] text-slate-400 tracking-wide font-medium mt-0.5">
-              {subtitle}
+          <div className="flex items-center">
+            <span className={`font-black tracking-tight text-white font-sans ${textMap[size]} leading-tight`}>
+              Resume<span className={isAmber ? 'text-amber-400' : 'text-emerald-400'}>X</span>
             </span>
+          </div>
+
+          {/* Official Tagline from brand design */}
+          {(showTagline || subtitle) && (
+            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">
+              {subtitle ? (
+                <span>{subtitle}</span>
+              ) : (
+                <>
+                  <span>Analyze</span>
+                  <span className="text-emerald-400 font-bold">•</span>
+                  <span>Improve</span>
+                  <span className="text-cyan-400 font-bold">•</span>
+                  <span className="text-slate-300">Get Hired</span>
+                </>
+              )}
+            </div>
           )}
         </div>
       )}

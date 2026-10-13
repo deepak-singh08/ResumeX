@@ -16,7 +16,8 @@ const DEFAULT_USERS: User[] = [
     name: 'Deepak Thakur (Super Admin)',
     role: 'admin',
     createdAt: '2026-03-15T10:00:00Z',
-    scansCount: 14
+    scansCount: 14,
+    isEmailVerified: true
   },
   {
     id: 'user_demo_02',
@@ -25,7 +26,8 @@ const DEFAULT_USERS: User[] = [
     name: 'Rahul Sharma',
     role: 'user',
     createdAt: '2026-03-24T14:30:00Z',
-    scansCount: 4
+    scansCount: 4,
+    isEmailVerified: true
   },
   {
     id: 'user_demo_03',
@@ -34,7 +36,8 @@ const DEFAULT_USERS: User[] = [
     name: 'Priya Singh',
     role: 'user',
     createdAt: '2026-03-27T09:15:00Z',
-    scansCount: 6
+    scansCount: 6,
+    isEmailVerified: true
   },
   {
     id: 'user_demo_04',
@@ -43,7 +46,8 @@ const DEFAULT_USERS: User[] = [
     name: 'Aman Verma',
     role: 'user',
     createdAt: '2026-03-29T16:45:00Z',
-    scansCount: 3
+    scansCount: 3,
+    isEmailVerified: true
   }
 ];
 
@@ -65,6 +69,45 @@ export function saveUsers(users: User[]) {
     localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
   } catch (e) {
     console.error('Failed to save users', e);
+  }
+}
+
+export function updateUserPassword(email: string, newPassword: string): boolean {
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const users = getUsers();
+    const idx = users.findIndex((u) => u.email.toLowerCase() === cleanEmail);
+
+    if (idx >= 0) {
+      users[idx] = {
+        ...users[idx],
+        password: newPassword,
+        isEmailVerified: true
+      };
+      saveUsers(users);
+      return true;
+    }
+
+    // If account is ADMIN_EMAIL, ensure admin user record exists with the updated password
+    if (cleanEmail === ADMIN_EMAIL.toLowerCase()) {
+      const adminUser: User = {
+        id: 'user_admin_01',
+        email: ADMIN_EMAIL,
+        password: newPassword,
+        name: 'Deepak Thakur (Super Admin)',
+        role: 'admin',
+        createdAt: new Date().toISOString(),
+        scansCount: 14,
+        isEmailVerified: true
+      };
+      saveUsers([adminUser, ...users]);
+      return true;
+    }
+
+    return false;
+  } catch (e) {
+    console.error('Failed to update user password', e);
+    return false;
   }
 }
 

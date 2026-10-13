@@ -1,58 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
     <!-- Background Gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <radialGradient id="rxDarkBg" cx="50%" cy="40%" r="65%">
       <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="50%" stop-color="#1e1b4b" />
-      <stop offset="100%" stop-color="#090d16" />
+      <stop offset="60%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#030712" />
+    </radialGradient>
+
+    <!-- Subtle Outer Border -->
+    <linearGradient id="rxSquircleBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.6" />
     </linearGradient>
 
-    <!-- Border Gradient -->
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.3" />
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9" />
+    <!-- Cyan Flare Gradient for R Foot -->
+    <linearGradient id="cyanFlare" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d2ff" />
+      <stop offset="50%" stop-color="#3a7bd5" />
+      <stop offset="100%" stop-color="#ffffff" />
     </linearGradient>
 
-    <!-- Cyan Neon Gradient -->
-    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#2563eb" />
+    <!-- Emerald Arrow Gradient -->
+    <linearGradient id="emeraldArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="40%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
     </linearGradient>
 
-    <!-- Electric Accent Gradient -->
-    <linearGradient id="electricGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a855f7" />
-      <stop offset="100%" stop-color="#06b6d4" />
+    <!-- Emerald Back Slash Gradient -->
+    <linearGradient id="emeraldBackSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
     </linearGradient>
 
-    <!-- Soft Glow Filter -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="1.5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <!-- White Emboss Gradient for R -->
+    <linearGradient id="rWhiteBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="shadowDepth" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <filter id="arrowGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#10b981" flood-opacity="0.45" />
     </filter>
   </defs>
 
-  <!-- Squircle Base -->
-  <rect x="1" y="1" width="46" height="46" rx="12" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <!-- Squircle Base Container -->
+  <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#rxDarkBg)" stroke="url(#rxSquircleBorder)" stroke-width="2" />
 
-  <!-- Document Outline (Resume Sheet) -->
-  <path d="M13 11C13 9.89543 13.8954 9 15 9H27.5L35 16.5V37C35 38.1046 34.1046 39 33 39H15C13.8954 39 13 38.1046 13 37V11Z" fill="#1e293b" fill-opacity="0.7" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-  
-  <!-- Folded Corner -->
-  <path d="M27 9V16C27 16.5523 27.4477 17 28 17H35" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Ambient Glow Behind RX Symbol -->
+  <circle cx="65" cy="55" r="28" fill="#10b981" opacity="0.12" filter="blur(16px)" />
+  <circle cx="45" cy="50" r="26" fill="#38bdf8" opacity="0.15" filter="blur(16px)" />
 
-  <!-- Resume Minimalist Content Lines -->
-  <line x1="17" y1="15" x2="23" y2="15" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
-  <line x1="17" y1="20" x2="25" y2="20" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5" />
-  <line x1="17" y1="25" x2="21" y2="25" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5" />
+  <g transform="translate(14, 18)">
+    <!-- X Backslash (bottom-left to top-right pass behind) -->
+    <path
+      d="M44 38 L68 64 C69.5 65.5 72 65.5 73.5 64 C75 62.5 75 60 73.5 58.5 L50 33 Z"
+      fill="url(#emeraldBackSlash)"
+      filter="url(#shadowDepth)"
+    />
 
-  <!-- Dynamic Glowing "X" Emblem -->
-  <!-- Slash 1 (Top-Left to Bottom-Right) -->
-  <path d="M21 19L33 33" stroke="url(#cyanNeon)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)" />
-  <!-- Slash 2 (Top-Right to Bottom-Left) -->
-  <path d="M33 19L21 33" stroke="url(#electricGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)" />
+    <!-- Cyan Swoosh on R's Lower Left Tail -->
+    <path
+      d="M8 38 C8 48 12 58 20 62 C22 63 24 61.5 24 59.5 C24 52 24 45 24 38 Z"
+      fill="url(#cyanFlare)"
+    />
 
-  <!-- Center Core Fusion Spark -->
-  <circle cx="27" cy="26" r="1.8" fill="#ffffff" filter="url(#glow)" />
+    <!-- Main Stylized White "R" -->
+    <path
+      d="M8 10 
+         C8 7 10 5 13 5 
+         L35 5 
+         C45 5 52 11 52 21 
+         C52 29 46 34 38 36 
+         L48 58 
+         C49 60.5 47 63 44 63 
+         L37 63 
+         C35 63 33.5 61.8 32.5 60 
+         L24 41 
+         L24 59 
+         C24 61.2 22.2 63 20 63 
+         L12 63 
+         C9.8 63 8 61.2 8 59 
+         Z"
+      fill="url(#rWhiteBody)"
+      filter="url(#shadowDepth)"
+    />
+
+    <!-- Inside the R Loop: Resume Profile ID Card -->
+    <!-- Card Frame -->
+    <rect x="18" y="11" width="26" height="20" rx="3.5" fill="#090d16" stroke="#1e293b" stroke-width="1.4" />
+    
+    <!-- User Avatar inside Resume Card -->
+    <!-- Head -->
+    <circle cx="25" cy="18" r="2.8" fill="#ffffff" />
+    <!-- Shoulders -->
+    <path d="M21 27 C21 23.5 23 22.5 25 22.5 C27 22.5 29 23.5 29 27 Z" fill="#ffffff" />
+
+    <!-- Text Lines inside Resume Card -->
+    <line x1="31" y1="17" x2="40" y2="17" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="31" y1="21.5" x2="38.5" y2="21.5" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+    <line x1="31" y1="26" x2="39.5" y2="26" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Upward Emerald Arrow (Dynamic Slash of the "X") -->
+    <!-- Stem + Arrowhead combined -->
+    <g filter="url(#arrowGlow)">
+      <!-- Main Upward Arrow Body -->
+      <path
+        d="M36 62 
+           C34.5 63.5 32 63.5 30.5 62 
+           C29 60.5 29 58 30.5 56.5 
+           L56 26 
+           L51 26 
+           C49.5 26 48.8 24.2 49.8 23.2 
+           L62 10.5 
+           C63 9.5 64.8 10.2 64.8 11.8 
+           L64.8 24 
+           C64.8 25.5 63 26.2 62 25.2 
+           L62 20 
+           L36 62 Z"
+        fill="url(#emeraldArrow)"
+      />
+    </g>
+  </g>
 </svg>

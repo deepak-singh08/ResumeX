@@ -6,6 +6,7 @@ export interface User {
   role: 'admin' | 'user';
   createdAt: string;
   scansCount: number;
+  isEmailVerified?: boolean;
 }
 
 export interface MatchedSkill {
